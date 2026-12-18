@@ -1,18 +1,21 @@
 # 创意工坊上传指南 · 星海云乐 v1.0.0
 
 > 本目录（`dist/workshop/`）是发布工具包；`dist/starcloud-music-workshop-v1.0.0.zip` 是同一份 Mod 的压缩备份。  
-> **重要**：Stellaris 创意工坊只能上传「游戏 Mod」，不能上传桌面端 exe。桌面端请另行上传到网盘 / GitHub Releases 等可公开下载的位置，并把链接填入简介。
+> **重要**：Stellaris 创意工坊只能上传「游戏 Mod」，不能上传桌面端 exe。桌面端已发布到 GitHub Releases，下载链接已填进简介。
 
-## 0. 发布前必须做的一件事
+## 0. 已就绪：桌面端托管与下载链接
 
-把 `dist/StarcloudMusic-Desktop-v1.0.0-win64.zip`（约 150MB）上传到你能长期托管的位置（推荐 GitHub Releases；国内可用 123 云盘 / 蓝奏云 / 百度网盘 / 群文件），得到公开下载链接。
+- 仓库：<https://github.com/gfhzs/->
+- Release v1.0.0：<https://github.com/gfhzs/-/releases/tag/v1.0.0>
+- 桌面端直链：`https://github.com/gfhzs/-/releases/download/v1.0.0/StarcloudMusic-Desktop-v1.0.0-win64.zip`（约 153MB，已实测 200 可下载）
+- 简介 `dist/workshop/description.bbcode` 中的 2 处下载链接（中文顶部 + English 段）**已填好**，无需再替换。
 
-然后替换以下两处占位符（两处都要改）：
+只有以下情况才需要再改链接：
 
-1. `dist/workshop/description.bbcode` 中的 `【请替换为桌面端下载链接】`（共 2 处：中文顶部 + English 段）
-2. `dist/StarcloudMusic-Desktop/README-桌面端.txt` 中无需链接（只写「从创意工坊简介中的下载链接获取」即可；如果希望离线包也能引导，可自行补一句）
+- 你更换了桌面端托管位置 / 网盘：把新链接替换进 `description.bbcode` 的 2 处；
+- 你发布了新版本桌面端：重新上传 zip 到新 Release，并更新链接与 README-发布说明。
 
-> 若只发 Mod 不给桌面端，订阅者只会得到「静音 + 桥接面板」，无法播放网易云，体验不完整，也容易收到差评。请务必先准备好桌面端下载。
+> 若只发 Mod 不给桌面端，订阅者只会得到「静音 + 桥接面板」，无法播放网易云。现在链接已指向 GitHub Releases，可直接使用。
 
 ## 1. 上传前检查
 
@@ -30,7 +33,7 @@
 4. 填写 / 确认：
    - **Title**：`dist/workshop/title.txt` 的内容（或稍短：`星海云乐 | Starcloud Music — 网易云音乐播放器`）
    - **Short description**：`dist/workshop/short-description.txt`（约 100 字，Steam 摘要栏）
-   - **Description**：粘贴 `dist/workshop/description.bbcode` 全文（已按 Steam BBCode 写好；替换掉下载链接占位符）
+   - **Description**：粘贴 `dist/workshop/description.bbcode` 全文（已按 Steam BBCode 写好；下载链接已指向 GitHub Releases）
    - **Tags / Game**：Stellaris；标签可选 `Sound`、`Interface`、`Utilities`（按启动器提供项勾选）
    - **Visibility**：先选 **Friends Only / Hidden** 自测，确认无误再改 Public
 5. 点 **Upload**，等待完成；成功后 Steam 会自动打开工坊页面。
