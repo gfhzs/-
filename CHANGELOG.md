@@ -3,10 +3,13 @@
 > **让网易云，接管你的星海。**  
 > Stellaris × 网易云音乐 原生播放器替代方案（Mod + Windows 桌面端）。
 
+**Steam 创意工坊（已发布）**：[星海云乐 | Starcloud Music](https://steamcommunity.com/sharedfiles/filedetails/?id=3858398461) · **源码仓库**：[github.com/gfhzs/-](https://github.com/gfhzs/-)
+
 ## 下载
 
 | 文件 | 说明 |
 |---|---|
+| [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3858398461) | **已发布（公开）**；订阅「星海云乐 | Starcloud Music」 |
 | [`StarcloudMusic-Desktop-v1.0.0-win64.zip`](https://github.com/gfhzs/-/releases/download/v1.0.0/StarcloudMusic-Desktop-v1.0.0-win64.zip) | **桌面端便携版**（Windows 10/11 x64，约 153 MB）解压后运行 `Start Starcloud Music.cmd` |
 | [`starcloud-music-workshop-v1.0.0.zip`](https://github.com/gfhzs/-/releases/download/v1.0.0/starcloud-music-workshop-v1.0.0.zip) | **Mod 包**（手动安装 / 备份；Steam 创意工坊搜索「星海云乐 | Starcloud Music」订阅更省事） |
 | [`header-1920x1080.png`](https://github.com/gfhzs/-/releases/download/v1.0.0/header-1920x1080.png) | 工坊头图（1920×1080） |
