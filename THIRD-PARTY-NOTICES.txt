@@ -1,0 +1,42 @@
+Starcloud Music — Third-party notices
+=====================================
+
+This project is built with / bundles the following third-party components.
+Their licenses apply to those components; see the respective files for full text.
+
+1. Electron 44.11.5 (MIT License)
+   Copyright (c) Electron contributors; Copyright (c) 2013-2020 GitHub Inc.
+   Includes Chromium, Node.js and other open-source components; their license
+   texts are bundled inside the Electron runtime:
+     runtime/StarcloudMusic/LICENSE
+     runtime/StarcloudMusic/LICENSES.chromium.html
+
+2. Fonts (SIL Open Font License 1.1)
+   - Cinzel — Copyright 2012 The Cinzel Project Authors
+   - Rajdhani — Copyright 2014 The Rajdhani Project Authors
+   - Noto Serif SC — Copyright 2017 Adobe Systems Incorporated / Google LLC
+   Bundled in app/renderer/assets/fonts/.
+
+3. qrcode-generator (MIT License)
+   Copyright (c) 2009 Kazuhiko Arase
+   Bundled as app/renderer/vendor/qrcode.js; used to render the NetEase QR
+   login code locally in the renderer.
+
+4. Reference / protocol research (no code bundled)
+   NetEase Cloud Music web/client protocol behavior was implemented from
+   public community research and documentation, including:
+     - NeteaseCloudMusicApi / community forks & mirrors (MIT-style projects)
+     - guohuiyuan/music-lib (netease package)
+     - public reverse-engineering notes on the weapi request format
+   Only protocol knowledge was used; no third-party source files are shipped.
+
+5. Game / platform assets
+   - Stellaris is a trademark of Paradox Interactive AB. This project ships no
+     Paradox game assets, logos, music or code.
+   - NetEase Cloud Music is a trademark of NetEase, Inc. This project ships no
+     NetEase logos, audio files or official artwork; audio is streamed from
+     NetEase CDNs at runtime under the user's own connection, and metadata /
+     lyrics are fetched from public endpoints at runtime.
+
+All original code, UI, icons, bridge panel artwork, header art and docs:
+  Copyright (c) 2026 Starcloud Music contributors — MIT License (see LICENSE).

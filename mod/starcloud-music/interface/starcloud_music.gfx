@@ -1,0 +1,20 @@
+# 星海云乐 · Starcloud Music — original sprites for the bridge panel.
+# A separately named gfx file (not an override of musicplayer.gfx) so vanilla
+# sprites such as GFX_musicplayer_button / GFX_music_pause_button used by the
+# top bar remain available.
+spriteTypes = {
+	spriteType = {
+		name = "GFX_sc_panel_bg"
+		texturefile = "gfx/interface/starcloud/panel_bg.tga"
+	}
+
+	spriteType = {
+		name = "GFX_sc_track_row"
+		texturefile = "gfx/interface/starcloud/track_row.tga"
+	}
+
+	spriteType = {
+		name = "GFX_sc_invisible"
+		texturefile = "gfx/interface/starcloud/invisible.tga"
+	}
+}

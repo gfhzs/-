@@ -1,0 +1,14 @@
+# build outputs / local runtime / local data
+runtime/
+vendor/
+dist/
+.tmp/
+node_modules/
+__pycache__/
+*.log
+*.pyc
+
+# local installed/derived artifacts
+app/renderer/dev/shots/
+mod/tools/evidence/**/*.tmp
+starcloud-music-workshop-*.zip

@@ -1,0 +1,14 @@
+{
+  "name": "starcloud-music",
+  "productName": "星海云乐",
+  "version": "1.0.0",
+  "description": "星海云乐 — Stellaris × 网易云音乐 沉浸式播放器 / Starcloud Music companion player",
+  "main": "main.js",
+  "private": true,
+  "author": "Starcloud Music",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron . --no-sandbox",
+    "test": "node --test ../tests/netease.test.js ../tests/lrc.test.js"
+  }
+}

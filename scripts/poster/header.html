@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:"Noto Serif SC";src:url("../../app/renderer/assets/fonts/noto-serif-sc-600.woff2") format("woff2");font-weight:600;font-display:block}
+@font-face{font-family:"Cinzel";src:url("../../app/renderer/assets/fonts/cinzel-600.woff2") format("woff2");font-weight:600;font-display:block}
+@font-face{font-family:"Cinzel";src:url("../../app/renderer/assets/fonts/cinzel-400.woff2") format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"Rajdhani";src:url("../../app/renderer/assets/fonts/rajdhani-600.woff2") format("woff2");font-weight:600;font-display:block}
+@font-face{font-family:"Rajdhani";src:url("../../app/renderer/assets/fonts/rajdhani-500.woff2") format("woff2");font-weight:500;font-display:block}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:1920px;height:1080px;overflow:hidden;background:#03080e}
+body{position:relative;font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif;color:#e9f2f4}
+.bg{position:absolute;inset:0;background:
+  radial-gradient(900px 620px at 74% 26%, rgba(34,142,148,.28), transparent 62%),
+  radial-gradient(760px 560px at 88% 82%, rgba(196,140,58,.20), transparent 64%),
+  radial-gradient(900px 700px at 8% 88%, rgba(16,74,92,.42), transparent 66%),
+  linear-gradient(124deg,#03070d 0%,#06121b 38%,#081b26 62%,#050d15 100%);
+}
+.bg:after{content:"";position:absolute;inset:0;background:
+  radial-gradient(1200px 800px at 50% 50%, transparent 52%, rgba(0,0,0,.62) 100%),
+  repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0 1px, transparent 1px 4px);mix-blend-mode:multiply}
+#stars{position:absolute;inset:0;width:1920px;height:1080px}
+.grid{position:absolute;inset:0;opacity:.5;background-image:linear-gradient(rgba(111,231,219,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(111,231,219,.045) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(1000px 700px at 68% 38%,#000 15%,transparent 78%)}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(232,200,138,.16);pointer-events:none}
+.r1{width:1180px;height:1180px;left:760px;top:-290px;border-color:rgba(111,231,219,.13);transform:rotate(-18deg)}
+.r2{width:940px;height:940px;left:900px;top:-170px;border-color:rgba(232,200,138,.17);border-style:dashed}
+.r3{width:1500px;height:1500px;left:560px;top:-500px;border-color:rgba(111,231,219,.07)}
+.planet{position:absolute;width:780px;height:780px;right:-260px;bottom:-460px;border-radius:50%;background:radial-gradient(circle at 34% 28%, rgba(238,204,148,.34), rgba(41,100,104,.22) 42%, rgba(3,10,16,.96) 72%);box-shadow:0 0 120px rgba(111,231,219,.12), inset 0 0 90px rgba(0,0,0,.7);border:1px solid rgba(232,200,138,.18)}
+.planet:before{content:"";position:absolute;inset:-86px -230px;border-radius:50%;border:2px solid rgba(232,200,138,.22);transform:rotate(-22deg) scaleY(.34)}
+.planet:after{content:"";position:absolute;inset:-130px -280px;border-radius:50%;border:1px solid rgba(111,231,219,.15);transform:rotate(-22deg) scaleY(.34)}
+
+.left{position:absolute;left:94px;top:58px;width:900px;height:940px}
+.brand{display:flex;align-items:center;gap:18px}
+.brand img{width:62px;height:62px;border-radius:15px;box-shadow:0 0 30px rgba(111,231,219,.28),0 0 0 1px rgba(232,200,138,.5)}
+.brand .div{width:1px;height:34px;background:linear-gradient(180deg,transparent,rgba(232,200,138,.7),transparent)}
+.brand .en{font-family:"Cinzel";font-size:19px;letter-spacing:5px;color:#e8c88a}
+.brand .cn{font-size:18px;letter-spacing:6px;color:#9fb9be}
+.brand .dot{width:6px;height:6px;border-radius:50%;background:#6fe7db;box-shadow:0 0 12px #6fe7db}
+
+.kicker{margin-top:52px;display:flex;align-items:center;gap:14px;font-family:"Rajdhani";font-weight:600;font-size:21px;letter-spacing:6px;color:#6fe7db}
+.kicker:before{content:"";width:34px;height:1px;background:linear-gradient(90deg,#e8c88a,transparent)}
+.kicker span.g{color:#e8c88a}
+
+h1{font-family:"Noto Serif SC";font-weight:600;font-size:164px;line-height:1.02;letter-spacing:8px;margin:12px 0 0 -8px;background:linear-gradient(180deg,#fff8e8 0%,#f2ddb2 38%,#e8c88a 66%,#c99a4e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 34px rgba(232,200,138,.22))}
+.en-title{font-family:"Cinzel";font-weight:600;font-size:46px;letter-spacing:13px;color:#e8c88a;margin-top:6px;text-shadow:0 0 28px rgba(232,200,138,.26)}
+.en-title em{font-style:normal;color:#6fe7db}
+.rule{display:flex;align-items:center;gap:14px;margin-top:20px;width:760px}
+.rule .l{height:1px;flex:1;background:linear-gradient(90deg,rgba(232,200,138,.7),rgba(111,231,219,.35),transparent)}
+.rule .d{width:8px;height:8px;background:#6fe7db;transform:rotate(45deg);box-shadow:0 0 12px rgba(111,231,219,.8)}
+.tagline{font-family:"Noto Serif SC";font-size:44px;letter-spacing:2px;color:#f4f1e8;margin-top:20px;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.tagline b{color:#6fe7db;font-weight:600}
+.sub{margin-top:14px;font-size:22px;line-height:1.72;color:#a9c0c6;letter-spacing:.6px;max-width:820px}
+.sub b{color:#e8c88a;font-weight:600}
+
+.badges{display:flex;gap:10px;margin-top:22px;flex-wrap:nowrap}
+.badge{display:flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid rgba(232,200,138,.38);border-radius:3px;background:linear-gradient(180deg,rgba(18,42,56,.7),rgba(8,22,32,.72));font-size:17px;letter-spacing:1px;color:#e7efe9;backdrop-filter:blur(4px);white-space:nowrap}
+.badge i{width:5px;height:5px;border-radius:50%;background:#6fe7db;box-shadow:0 0 9px #6fe7db;display:block}
+.badge.gold{border-color:rgba(232,200,138,.66);color:#f4e2bb}
+.badge.gold i{background:#e8c88a;box-shadow:0 0 9px #e8c88a}
+
+.stats{display:flex;gap:0;margin-top:28px;border-top:1px solid rgba(111,231,219,.18);border-bottom:1px solid rgba(111,231,219,.12);padding:16px 0;width:700px}
+.stat{flex:1;padding-left:20px;border-left:1px solid rgba(232,200,138,.2)}
+.stat:first-child{padding-left:0;border-left:0}
+.stat .n{font-family:"Rajdhani";font-weight:600;font-size:34px;color:#e8c88a;line-height:1}
+.stat .n small{font-size:20px;color:#9fb9be;margin-left:4px;font-family:"Microsoft YaHei UI";letter-spacing:1px}
+.stat .t{margin-top:6px;font-size:13.5px;letter-spacing:1.5px;color:#8fa9b0;white-space:nowrap}
+
+.footer{position:absolute;left:94px;bottom:26px;width:1732px;display:flex;justify-content:space-between;align-items:center;color:#7f979f;font-size:14px;letter-spacing:1.4px}
+.footer .v{font-family:"Rajdhani";font-weight:600;font-size:16px;letter-spacing:2.5px;color:#b6c9cd}
+.footer .v b{color:#e8c88a}
+.footer .r{text-align:right;font-size:14px;line-height:1.7}
+
+/* right visual stack */
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.frame{position:absolute;border-radius:16px;padding:2px;background:linear-gradient(140deg,rgba(232,200,138,.95),rgba(111,231,219,.42) 38%,rgba(232,200,138,.5) 72%,rgba(111,231,219,.8));box-shadow:0 34px 90px rgba(0,0,0,.66),0 0 60px rgba(111,231,219,.10)}
+.frame .inner{position:relative;border-radius:14px;overflow:hidden;background:#050d14}
+.frame img{display:block;width:100%;height:100%;object-fit:cover}
+.frame .inner:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08),transparent 28%,transparent 74%,rgba(0,0,0,.36));pointer-events:none}
+.main{left:1042px;top:148px;width:774px;transform:rotate(1.1deg);z-index:2}
+.main .inner{height:484px}
+.hud{left:884px;top:612px;width:566px;transform:rotate(-3deg);z-index:4;border-radius:20px;box-shadow:0 28px 70px rgba(0,0,0,.72),0 0 55px rgba(111,231,219,.16)}
+.hud .inner{height:234px;border-radius:18px;background:transparent}
+.hud img{object-fit:contain}
+.app{left:1418px;top:676px;width:402px;transform:rotate(2.2deg);z-index:3}
+.app .inner{height:254px}
+.tag{position:absolute;display:flex;align-items:center;gap:9px;font-family:"Rajdhani";font-weight:600;font-size:15px;letter-spacing:3px;color:#e8c88a;text-transform:uppercase;text-shadow:0 2px 12px #000}
+.tag:before{content:"";width:22px;height:1px;background:#e8c88a}
+.tag em{font-style:normal;font-family:"Microsoft YaHei UI";font-weight:600;letter-spacing:2px;color:#cfdde0;font-size:14px}
+.t-main{left:1066px;top:112px;transform:rotate(1.1deg);z-index:5}
+.t-hud{left:898px;top:574px;transform:rotate(-3deg);z-index:6}
+.t-app{left:1432px;top:642px;transform:rotate(2.2deg);z-index:6}
+.glow{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+.g1{width:520px;height:420px;left:1080px;top:140px;background:rgba(46,160,158,.20);z-index:1}
+.g2{width:420px;height:300px;left:900px;top:650px;background:rgba(232,200,138,.12);z-index:1}
+.corner{position:absolute;width:44px;height:44px;border-color:rgba(232,200,138,.8);z-index:7;pointer-events:none}
+.c1{left:1016px;top:122px;border-left:2px solid;border-top:2px solid}
+.c2{left:1824px;top:122px;border-right:2px solid;border-top:2px solid}
+.c3{left:1016px;top:646px;border-left:2px solid;border-bottom:2px solid}
+.c4{left:1824px;top:646px;border-right:2px solid;border-bottom:2px solid}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<canvas id="stars" width="1920" height="1080"></canvas>
+<div class="grid"></div>
+<div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+<div class="planet"></div>
+
+<div class="glow g1"></div><div class="glow g2"></div>
+<div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+
+<div class="stage">
+  <div class="tag t-main">IN-GAME <em>游戏内实拍</em></div>
+  <div class="frame main"><div class="inner"><img src="../../screenshots/overlay-over-game.png"></div></div>
+  <div class="tag t-hud">OVERLAY HUD <em>悬浮窗 460×190</em></div>
+  <div class="frame hud"><div class="inner"><img src="../../screenshots/overlay.png"></div></div>
+  <div class="tag t-app">FULL PLAYER <em>完整播放器</em></div>
+  <div class="frame app"><div class="inner"><img src="../../screenshots/hero-full.png"></div></div>
+</div>
+
+<div class="left">
+  <div class="brand">
+    <img src="../../app/assets/icon.png">
+    <div class="div"></div>
+    <div class="en">STELLARIS COMPANION</div>
+    <div class="dot"></div>
+    <div class="cn">星海终端</div>
+  </div>
+  <div class="kicker">STELLARIS <span class="g">×</span> NETEASE CLOUD MUSIC</div>
+  <h1>星海云乐</h1>
+  <div class="en-title">STARCLOUD <em>MUSIC</em></div>
+  <div class="rule"><div class="l"></div><div class="d"></div></div>
+  <div class="tagline">让网易云，<b>接管你的星海。</b></div>
+  <div class="sub">Stellaris 原生播放器替代计划 —— 原版与 DLC 配乐全部静音，<b>扫码登录、歌单、搜索、歌词、每日推荐</b>全部接管；游戏内自动浮出 460×190 星海 HUD。</div>
+  <div class="badges">
+    <div class="badge gold"><i></i>原版 97 首配乐静音</div>
+    <div class="badge"><i></i>网易云扫码点播</div>
+    <div class="badge"><i></i>歌词 · 队列 · 歌单</div>
+    <div class="badge"><i></i>自动悬浮 HUD</div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n">97<small>→ 0</small></div><div class="t">VANILLA TRACKS MUTED</div></div>
+    <div class="stat"><div class="n">460×190</div><div class="t">ALWAYS-ON-TOP HUD</div></div>
+    <div class="stat"><div class="n">2<small>in 1</small></div><div class="t">MOD + COMPANION</div></div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="v">v1.0.0 &nbsp;·&nbsp; <b>STARCLOUD MUSIC</b> &nbsp;·&nbsp; STELLARIS 4.6.x</div>
+  <div class="r">非官方同人作品 · 与 Paradox Interactive / 网易云音乐无关联 · 仅限个人学习与试听<br>原创美术与界面 · 不使用官方 Logo / 截图 / 音频素材</div>
+</div>
+
+<script>
+(() => {
+  const c = document.getElementById('stars');
+  const ctx = c.getContext('2d');
+  let seed = 20261219;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  for (let i = 0; i < 420; i++) {
+    const x = rnd() * 1920, y = rnd() * 1080, r = rnd() * 1.5 + 0.3, a = 0.25 + rnd() * 0.7;
+    ctx.beginPath();
+    ctx.fillStyle = rnd() > 0.86 ? `rgba(232,200,138,${a})` : `rgba(208,240,244,${a})`;
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+    if (r > 1.35) {
+      ctx.strokeStyle = `rgba(200,240,244,${a * 0.35})`;
+      ctx.lineWidth = 0.7;
+      ctx.beginPath(); ctx.moveTo(x - 7, y); ctx.lineTo(x + 7, y); ctx.moveTo(x, y - 7); ctx.lineTo(x, y + 7); ctx.stroke();
+    }
+  }
+  // faint constellation lines
+  const pts = [[1340, 120], [1500, 70], [1620, 190], [1760, 120], [1830, 270], [1700, 360]];
+  ctx.strokeStyle = 'rgba(111,231,219,.13)'; ctx.lineWidth = 1;
+  ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
+})();
+</script>
+</body>
+</html>

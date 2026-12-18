@@ -1,0 +1,644 @@
+# ============================================================================
+#  星海云乐 · Starcloud Music — native music-player replacement panel
+#  Replaces Stellaris/interface/musicplayer.gui (LIOS override).
+#
+#  Design:
+#   * Every control name the engine may look up is preserved. The vanilla
+#     transport / track / playlist controls are moved off-screen (x/y = 2000)
+#     instead of being deleted, so the engine still finds its nodes.
+#   * The visible window is our branded "native audio bridge" panel
+#     (background art: gfx/interface/starcloud/panel_bg.tga, 600x615).
+#   * The native library box (default_playlist_window + tracks_grid) stays
+#     visible and empty when the vanilla/DLC music definitions are blanked
+#     out by this mod's music/ overrides. If anything were left, it would
+#     show up there.
+#   * close_button keeps the engine's ESC binding.
+# ============================================================================
+guiTypes = {
+	containerWindowType = {
+		name = "musicplayer_window"
+		size = { width = 600 height = 615 }
+		orientation = center
+		origo = center
+		moveable = yes
+		click_to_front = yes
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_sc_panel_bg"
+		}
+
+		# ===================== Starcloud brand panel =====================
+		instantTextBoxType = {
+			name = "sc_overline"
+			font = "cg_16b"
+			text = "SC_OVERLINE"
+			position = { x = 84 y = 17 }
+			maxWidth = 424
+			maxHeight = 18
+			fixedSize = yes
+			format = left
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "sc_title"
+			font = "large_title_font"
+			text = "SC_TITLE"
+			position = { x = 82 y = 31 }
+			maxWidth = 470
+			maxHeight = 46
+			fixedSize = yes
+			format = left
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "sc_subtitle"
+			font = "cg_16b"
+			text = "SC_SUBTITLE"
+			position = { x = 84 y = 79 }
+			maxWidth = 464
+			maxHeight = 18
+			fixedSize = yes
+			format = left
+			alwaysTransparent = yes
+		}
+
+		# -------- status card: native soundtrack muted --------
+		instantTextBoxType = {
+			name = "sc_status_title"
+			font = "malgun_goth_24"
+			text = "SC_STATUS_TITLE"
+			position = { x = 88 y = 114 }
+			maxWidth = 370
+			maxHeight = 30
+			fixedSize = yes
+			format = left
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "sc_status_en"
+			font = "cg_16b"
+			text = "SC_STATUS_EN"
+			position = { x = 88 y = 144 }
+			maxWidth = 370
+			maxHeight = 18
+			fixedSize = yes
+			format = left
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "sc_status_desc"
+			font = "cg_16b"
+			text = "SC_STATUS_DESC"
+			position = { x = 88 y = 165 }
+			maxWidth = 472
+			maxHeight = 18
+			fixedSize = yes
+			format = left
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "sc_badge"
+			font = "cg_16b"
+			text = "SC_BADGE"
+			position = { x = 490 y = 119 }
+			maxWidth = 64
+			maxHeight = 18
+			fixedSize = yes
+			format = center
+			alwaysTransparent = yes
+		}
+
+		# -------- hotkey guide --------
+		instantTextBoxType = {
+			name = "sc_hk_header"
+			font = "malgun_goth_24"
+			text = "SC_HK_HEADER"
+			position = { x = 30 y = 200 }
+			maxWidth = 300
+			maxHeight = 28
+			fixedSize = yes
+			format = left
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "sc_hk_meta"
+			font = "cg_16b"
+			text = "SC_HK_META"
+			position = { x = 350 y = 206 }
+			maxWidth = 220
+			maxHeight = 18
+			fixedSize = yes
+			format = right
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "sc_hk_1_key"
+			font = "cg_16b"
+			text = "SC_HK_1_KEY"
+			position = { x = 44 y = 232 }
+			maxWidth = 196
+			maxHeight = 32
+			fixedSize = yes
+			format = left
+			vertical_alignment = center
+			alwaysTransparent = yes
+		}
+		instantTextBoxType = {
+			name = "sc_hk_1_desc"
+			font = "cg_16b"
+			text = "SC_HK_1_DESC"
+			position = { x = 256 y = 232 }
+			maxWidth = 304
+			maxHeight = 32
+			fixedSize = yes
+			format = left
+			vertical_alignment = center
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "sc_hk_2_key"
+			font = "cg_16b"
+			text = "SC_HK_2_KEY"
+			position = { x = 44 y = 268 }
+			maxWidth = 196
+			maxHeight = 32
+			fixedSize = yes
+			format = left
+			vertical_alignment = center
+			alwaysTransparent = yes
+		}
+		instantTextBoxType = {
+			name = "sc_hk_2_desc"
+			font = "cg_16b"
+			text = "SC_HK_2_DESC"
+			position = { x = 256 y = 268 }
+			maxWidth = 304
+			maxHeight = 32
+			fixedSize = yes
+			format = left
+			vertical_alignment = center
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "sc_hk_3_key"
+			font = "cg_16b"
+			text = "SC_HK_3_KEY"
+			position = { x = 44 y = 304 }
+			maxWidth = 196
+			maxHeight = 32
+			fixedSize = yes
+			format = left
+			vertical_alignment = center
+			alwaysTransparent = yes
+		}
+		instantTextBoxType = {
+			name = "sc_hk_3_desc"
+			font = "cg_16b"
+			text = "SC_HK_3_DESC"
+			position = { x = 256 y = 304 }
+			maxWidth = 304
+			maxHeight = 32
+			fixedSize = yes
+			format = left
+			vertical_alignment = center
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "sc_hk_4_key"
+			font = "cg_16b"
+			text = "SC_HK_4_KEY"
+			position = { x = 44 y = 340 }
+			maxWidth = 196
+			maxHeight = 32
+			fixedSize = yes
+			format = left
+			vertical_alignment = center
+			alwaysTransparent = yes
+		}
+		instantTextBoxType = {
+			name = "sc_hk_4_desc"
+			font = "cg_16b"
+			text = "SC_HK_4_DESC"
+			position = { x = 256 y = 340 }
+			maxWidth = 304
+			maxHeight = 32
+			fixedSize = yes
+			format = left
+			vertical_alignment = center
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "sc_hk_5_key"
+			font = "cg_16b"
+			text = "SC_HK_5_KEY"
+			position = { x = 44 y = 376 }
+			maxWidth = 196
+			maxHeight = 32
+			fixedSize = yes
+			format = left
+			vertical_alignment = center
+			alwaysTransparent = yes
+		}
+		instantTextBoxType = {
+			name = "sc_hk_5_desc"
+			font = "cg_16b"
+			text = "SC_HK_5_DESC"
+			position = { x = 256 y = 376 }
+			maxWidth = 304
+			maxHeight = 32
+			fixedSize = yes
+			format = left
+			vertical_alignment = center
+			alwaysTransparent = yes
+		}
+
+		# -------- native library status (empty box) --------
+		instantTextBoxType = {
+			name = "sc_lib_title"
+			font = "malgun_goth_24"
+			text = "SC_LIB_TITLE"
+			position = { x = 78 y = 425 }
+			maxWidth = 360
+			maxHeight = 28
+			fixedSize = yes
+			format = left
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "sc_lib_note"
+			font = "cg_16b"
+			text = "SC_LIB_NOTE"
+			position = { x = 80 y = 453 }
+			maxWidth = 460
+			maxHeight = 18
+			fixedSize = yes
+			format = left
+			alwaysTransparent = yes
+		}
+
+		# -------- hints + footer --------
+		instantTextBoxType = {
+			name = "sc_hint_1"
+			font = "cg_16b"
+			text = "SC_HINT_1"
+			position = { x = 30 y = 524 }
+			maxWidth = 540
+			maxHeight = 18
+			fixedSize = yes
+			format = left
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "sc_hint_2"
+			font = "cg_16b"
+			text = "SC_HINT_2"
+			position = { x = 30 y = 541 }
+			maxWidth = 540
+			maxHeight = 18
+			fixedSize = yes
+			format = left
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "sc_footer_left"
+			font = "cg_16b"
+			text = "SC_FOOTER_LEFT"
+			position = { x = 30 y = 570 }
+			maxWidth = 380
+			maxHeight = 18
+			fixedSize = yes
+			format = left
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "sc_footer_right"
+			font = "cg_16b"
+			text = "SC_FOOTER_RIGHT"
+			position = { x = 350 y = 570 }
+			maxWidth = 220
+			maxHeight = 18
+			fixedSize = yes
+			format = right
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "sc_fine_print"
+			font = "cg_16b"
+			text = "SC_FINE_PRINT"
+			position = { x = 30 y = 586 }
+			maxWidth = 540
+			maxHeight = 18
+			fixedSize = yes
+			format = center
+			alwaysTransparent = yes
+		}
+
+		# ================= vanilla engine controls (hidden) =================
+		# Kept with their original names so the engine can still resolve
+		# every node it expects; moved far off-screen instead of deleted.
+		iconType = {
+			name = "hex_bg"
+			spriteType = "GFX_hex_bg"
+			position = { x = 2000 y = 2000 }
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "header_line"
+			spriteType = "GFX_line"
+			position = { x = 2000 y = 2000 }
+		}
+
+		instantTextBoxType = {
+			name = "hot_join_label"
+			font = "malgun_goth_24"
+			text = "MUSIC_PLAYER"
+			position = { x = 2000 y = 2000 }
+			maxWidth = 300
+			maxHeight = 20
+			Orientation = "UPPER_LEFT"
+			format = left
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "track_name"
+			position = { x = 2000 y = 2000 }
+			font = "malgun_goth_24"
+			text = ""
+			maxWidth = 346
+			maxHeight = 25
+			format = left
+			vertical_alignment = center
+			text_color_code = "H"
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "track_elapsed"
+			position = { x = 2000 y = 2000 }
+			font = "cg_16b"
+			text = "00:00"
+			maxWidth = 50
+			maxHeight = 25
+			format = center
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "track_duration"
+			position = { x = 2000 y = 2000 }
+			font = "cg_16b"
+			text = "02:58"
+			maxWidth = 50
+			maxHeight = 25
+			format = center
+			alwaysTransparent = yes
+		}
+
+		containerWindowType = {
+			name = "controll_window"
+			position = { x = 2000 y = 2000 }
+			size = { width = 590 height = 46 }
+			margin = { top=0 left=13 bottom=0 right=13 }
+
+			buttonType = {
+				name = "prev_button"
+				position = { x = 240 y = -15 }
+				quadTextureSprite = "GFX_musicplayer_previous_button"
+				buttonFont = "cg_16b"
+				Orientation = "UPPER_LEFT"
+				clicksound = decrement_click
+				pdx_tooltip = "MUSICPLAYER_PREV"
+			}
+
+			buttonType = {
+				name = "play_button"
+				position = { x = 272 y = -15 }
+				quadTextureSprite = "GFX_musicplayer_play_pause_button"
+				buttonFont = "cg_16b"
+				Orientation = "UPPER_LEFT"
+				clicksound = confirmation
+			}
+
+			buttonType = {
+				name = "next_button"
+				position = { x = 303 y = -15 }
+				quadTextureSprite = "GFX_musicplayer_next_button"
+				buttonFont = "cg_16b"
+				Orientation = "UPPER_LEFT"
+				clicksound = increment_click
+				pdx_tooltip = "MUSICPLAYER_NEXT"
+			}
+
+			instantTextBoxType = {
+				position = { x = 460 y = 0 }
+				name = "musicvolume_label"
+				font = "cg_16b"
+				maxWidth = 120
+				maxHeight = 18
+				format = centre
+				text = "SETTINGS_MUSIC_VOLUME"
+				text_color_code = "H"
+				alwaysTransparent = yes
+			}
+
+			scrollbarType = {
+				id = "volume_slider"
+				name = "volume_slider"
+				slider = "scrollbar_SliderButton"
+				track = "scrollbar_TrackButton"
+				leftbutton = "scrollbar_upButton"
+				rightbutton = "scrollbar_downButton"
+				size = { x = 120 y = 30 }
+				position = { x = 460 y = 20 }
+				priority = 100
+				maxValue = 100
+				minValue = 0
+				stepSize = 1
+				startValue = 20
+				horizontal = 1
+
+				guiButtonType = {
+					name = "scrollbar_SliderButton"
+					quadTextureSprite = "GFX_settings_scroll_drager"
+					tooltip = ""
+					tooltipText = ""
+					delayedTooltipText = ""
+					position = { x = 30 y = 0 }
+				}
+
+				guiButtonType = {
+					name = "scrollbar_TrackButton"
+					quadTextureSprite = "scrollbar_background"
+					position = { x = 30 y = 50 }
+					tooltip = ""
+					tooltipText = ""
+					delayedTooltipText = ""
+				}
+				# Broken, game crashes when these are removed (vanilla comment)
+				guiButtonType = {
+					name = "scrollbar_upButton"
+					quadTextureSprite = "scrollbar_leftbutton"
+					position = { x = 30 y = 0 }
+				}
+				# Broken, game crashes when these are removed (vanilla comment)
+				guiButtonType = {
+					name = "scrollbar_downButton"
+					quadTextureSprite = "scrollbar_rightbutton"
+					position = { x = 30 y = 120 }
+				}
+
+				navUp = "audio_group_spinner"
+				navDown = "effectvolume_slider"
+			}
+
+			buttonType = {
+				name = "shuffle_button"
+				position = { x = 0 y = -20 }
+				quadTextureSprite = "GFX_toggle_shuffle_buttons"
+				buttonFont = "cg_16b"
+				Orientation = "LOWER_LEFT"
+				clicksound = tab_click
+			}
+		}
+
+		# Native library box: kept visible & restyled into the "native library"
+		# status card. With the mod's blank music definitions it stays empty;
+		# any track that somehow survived would be listed here.
+		containerWindowType = {
+			name = "default_playlist_window"
+			position = { x = 26 y = 418 }
+			size = { width = 548 height = 90 }
+			verticalScrollbar = "right_vertical_slider"
+			margin = { top=0 left=0 bottom=0 right=0 }
+
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_sc_invisible"
+			}
+
+			gridBoxType = {
+				name = "tracks_grid"
+				position = { x = 20 y = 57 }
+				size = { width = 500 height = 30 }
+				slotsize = { width = 100%% height = 30 }
+				max_slots_horizontal = 1
+				format = "UPPER_LEFT"
+			}
+		}
+
+		# Vanilla playlist fades: hidden, the role is taken by panel artwork.
+		containerWindowType = {
+			name = "playlist_bottom_window_fade"
+			position = { x = 2000 y = 2000 }
+			size = { width = 540 height = 21 }
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_generic_bottom_fade"
+			}
+		}
+
+		containerWindowType = {
+			name = "playlist_top_window_fade"
+			position = { x = 2000 y = 2000 }
+			size = { width = 540 height = 21 }
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_generic_top_fade"
+			}
+		}
+
+		# Engine close button (ESCAPE binding preserved). Uses vanilla GFX_close.
+		buttonType = {
+			name = "close_button"
+			position = { x = -82 y = 16 }
+			quadTextureSprite = "GFX_close"
+			buttonFont = "cg_16b"
+			shortcut = "ESCAPE"
+			Orientation = "UPPER_RIGHT"
+			clicksound = back_click
+			pdx_tooltip = "CLOSE_TITLE"
+		}
+	}
+
+	# Track row template for the native playlist grid (only used if a track
+	# somehow remains in the native library; styled dark to match the panel).
+	containerWindowType = {
+		name = "music_track_entry"
+		size = { width = 500 height = 30 }
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_sc_track_row"
+		}
+
+		iconType = {
+			name = "current_track"
+			position = { x = 0 y = 0 }
+			quadTextureSprite = "GFX_selected_song"
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "disabled_track"
+			position = { x = 0 y = 0 }
+			quadTextureSprite = "GFX_disabled_song"
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "play_track_button"
+			quadTextureSprite = "GFX_playlist_play_button"
+			position = { x = 0 y = 0 }
+			pdx_tooltip = "MUSICPLAYER_PLAY_TRACK"
+		}
+
+		buttonType = {
+			name = "disable_track_button"
+			quadTextureSprite = "GFX_musicplayer_checkbox"
+			position = { x = 20 y = 0 }
+			frame = 2
+		}
+
+		instantTextBoxType = {
+			name = "track_label"
+			position = { x = 60 y = 8 }
+			font = "cg_16b"
+			maxWidth = 360
+			maxHeight = 20
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "track_length"
+			position = { x = -106 y = 8 }
+			font = "cg_16b"
+			text = "9:33"
+			maxWidth = 60
+			maxHeight = 20
+			format = right
+			fixedsize = yes
+			orientation = "UPPER_RIGHT"
+			alwaystransparent = yes
+		}
+	}
+}
