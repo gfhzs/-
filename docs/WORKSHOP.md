@@ -2,6 +2,8 @@
 
 > 本目录（`dist/workshop/`）是发布工具包；`dist/starcloud-music-workshop-v1.0.0.zip` 是同一份 Mod 的压缩备份。  
 > **重要**：Stellaris 创意工坊只能上传「游戏 Mod」，不能上传桌面端 exe。桌面端已发布到 GitHub Releases，下载链接已填进简介。
+>
+> **已发布（公开）**：<https://steamcommunity.com/sharedfiles/filedetails/?id=3858398461>（Item ID `3858398461`，2026-12-19 03:41，1.8MB，标签 `Sound` + `Interface`）。已上传：标题、简介、缩略图、头图 + 1 张游戏内实拍；其余 8 张截图可后在工坊页「添加/编辑图片与视频」补传。
 
 ## 0. 已就绪：桌面端托管与下载链接
 
@@ -33,7 +35,7 @@
 4. 填写 / 确认：
    - **Title**：`dist/workshop/title.txt` 的内容（或稍短：`星海云乐 | Starcloud Music — 网易云音乐播放器`）
    - **Short description**：`dist/workshop/short-description.txt`（约 100 字，Steam 摘要栏）
-   - **Description**：粘贴 `dist/workshop/description.bbcode` 全文（已按 Steam BBCode 写好；下载链接已指向 GitHub Releases）
+   - **Description**：粘贴 `dist/workshop/description.bbcode` 全文（已改为线上短版 3622 字符；Steam 限制 10–8000 字符；下载链接已指向 GitHub Releases）
    - **Tags / Game**：Stellaris；标签可选 `Sound`、`Interface`、`Utilities`（按启动器提供项勾选）
    - **Visibility**：先选 **Friends Only / Hidden** 自测，确认无误再改 Public
 5. 点 **Upload**，等待完成；成功后 Steam 会自动打开工坊页面。
