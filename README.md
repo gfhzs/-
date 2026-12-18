@@ -11,7 +11,7 @@
 ![星海云乐 · Workshop 头图](screenshots/workshop-header.png)
 
 **下载桌面端**：[GitHub Releases v1.0.0](https://github.com/gfhzs/-/releases/tag/v1.0.0)（`StarcloudMusic-Desktop-v1.0.0-win64.zip`，约 153 MB）  
-**Mod**：Steam 创意工坊搜索 **「星海云乐 | Starcloud Music」**，或从本仓库 `mod/` 手动安装。
+**Mod**：[Steam 创意工坊 · 星海云乐 | Starcloud Music](https://steamcommunity.com/sharedfiles/filedetails/?id=3858398461)（已发布；或从本仓库 `mod/` 手动安装）。
 
 ---
 
@@ -44,7 +44,7 @@
 
 ### 1. 安装 Mod
 
-- **Steam 创意工坊（推荐）**：在工坊搜索「星海云乐 | Starcloud Music」并订阅，在 Paradox 启动器 Mod 列表勾选启用；或
+- **Steam 创意工坊（推荐）**：[星海云乐 | Starcloud Music](https://steamcommunity.com/sharedfiles/filedetails/?id=3858398461)，订阅后在 Paradox 启动器 Mod 列表勾选启用；或
 - **手动安装**：把 `mod/starcloud-music/` 复制到 `文档\Paradox Interactive\Stellaris\mod\starcloud-music\`，再在启动器启用（也可运行 `scripts\install.ps1`，会同时登记启动器 playset）。
 
 ### 2. 下载并启动桌面端
