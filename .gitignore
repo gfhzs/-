@@ -12,3 +12,6 @@ __pycache__/
 app/renderer/dev/shots/
 mod/tools/evidence/**/*.tmp
 starcloud-music-workshop-*.zip
+
+# keep mod verification logs as evidence
+!mod/tools/evidence/*.log
